@@ -8,8 +8,13 @@ const googleClientId =
 const googleClientSecret =
   process.env.GOOGLE_CLIENT_SECRET ?? process.env.AUTH_GOOGLE_SECRET ?? "";
 
-const hasRealValue = (value: string | undefined) =>
-  Boolean(value) && !value.includes("PASTE_") && !value.includes("_HERE");
+const hasRealValue = (value: string | undefined) => {
+  if (!value) {
+    return false;
+  }
+
+  return !value.includes("PASTE_") && !value.includes("_HERE");
+};
 
 export const isGoogleAuthConfigured =
   hasRealValue(googleClientId) &&
