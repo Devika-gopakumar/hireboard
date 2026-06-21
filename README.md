@@ -21,3 +21,4 @@ npm.cmd run dev
 ```
 
 The app runs at `http://localhost:3000`.
+vercel: https://hireboard-orpin.vercel.app/dashboard
